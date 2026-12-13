@@ -12,7 +12,7 @@ app.get('/hello', (req, res) => {
 // Second endpoint
 app.get('/hi', (req, res) => {
     res.send('Hi from Express!');
-})
+});
 
 // Start server
 app.listen(PORT, () => {
