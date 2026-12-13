@@ -1,0 +1,26 @@
+name: Deploy to AWS instance
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Deploy to Vps
+        uses: actions/ssh-actions@v0.1.6
+        with:
+          host: ${{ secrets.HOST_IP }}
+          username: ${{ secrets.HOST_USERNAME }}
+          key: ${{ secrets.HOST_KEY }}
+          script: |
+            cd /home/ubuntu/Github-Actions
+            git pull origin main
+            docker compose down
+            docker compose up -d

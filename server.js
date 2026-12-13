@@ -6,12 +6,12 @@ const PORT = 3000;
 
 // First endpoint
 app.get('/hello', (req, res) => {
-    res.send('Hello from Express!');
+    res.send('Hello from New Code!');
 });
 
 // Second endpoint
 app.get('/hi', (req, res) => {
-    res.send('Hi from Express!');
+    res.send('Hi from New Code!');
 });
 
 // Start server
